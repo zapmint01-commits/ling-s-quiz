@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Well Do You Know Me? ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --navy: #101c2b;
+  --navy2: #17283a;
+  --green: #a8c98b;
+  --green2: #c7dfa9;
+  --white: #f7f8f3;
+  --muted: #a9b5ae;
+  --border: rgba(168,201,139,.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, #294333 0, transparent 30%),
+    radial-gradient(circle at 90% 90%, #203b4b 0, transparent 30%),
+    var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+.container {
+  width: min(650px, 92%);
+  margin: auto;
+  padding: 55px 0;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.topline {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(36px, 8vw, 55px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+h2 { font-size: 32px; }
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: rgba(23,40,58,.9);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--navy);
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--green);
+}
+
+.primary {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 13px;
+  background: var(--green);
+  color: #15251d;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.primary:hover {
+  background: var(--green2);
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+
+.small {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 22px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.progress {
+  height: 7px;
+  background: #26394a;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width .3s;
+}
+
+.question-number {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.question {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 12px 0 24px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  margin: 10px 0;
+  background: rgba(16,28,43,.7);
+  transition: .2s;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--green);
+  background: rgba(168,201,139,.08);
+}
+
+.option.selected {
+  border-color: var(--green);
+  background: rgba(168,201,139,.14);
+}
+
+.letter {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--green);
+  background: rgba(168,201,139,.12);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.option.selected .letter {
+  background: var(--green);
+  color: var(--navy);
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.nav-buttons button { flex: 1; }
+
+.score {
+  font-size: 65px;
+  color: var(--green);
+  font-weight: 800;
+  text-align: center;
+}
+
+.center { text-align: center; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 13px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th { color: var(--green); }
+
+a { color: var(--green); }
+
+@media(max-width:480px) {
+  .container { padding: 30px 0; }
+  .card { padding: 22px; }
+  .question { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- WELCOME -->
+<section id="welcome" class="screen active">
+  <div class="topline">✦ the ultimate bestie test ✦</div>
+  <h1>How well do you<br>know me? 👀</h1>
+  <p class="subtitle">
+    Think you know everything about me?<br>
+    Let's put that theory to the test.
+  </p>
+
+  <div class="card">
+    <div class="center" style="font-size:35px">🍵</div>
+    <h2>Before we begin...</h2>
+    <p class="subtitle">Enter your name so I know who's taking the quiz.</p>
+    <input id="playerName" placeholder="Your name..." maxlength="30">
+    <button class="primary" onclick="startQuiz()">Let's go ♡</button>
+  </div>
+  <p class="small">20 questions · 4 options each · no cheating!</p>
+  <p class="small"><a href="#" onclick="showAdmin();return false">admin access</a></p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen">
+  <div class="topline">✦ the knowledge test ✦</div>
+  <div class="progress-info">
+    <span id="progressText">Question 1 of 20</span>
+    <span id="progressPercent">5%</span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="card">
+    <div class="question-number" id="questionNumber"></div>
+    <div class="question" id="questionText"></div>
+    <div id="options"></div>
+    <div class="nav-buttons">
+      <button class="secondary" id="backBtn" onclick="previousQuestion()">Back</button>
+      <button class="primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+  <p class="small">Choose wisely. I am judging. ♡</p>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="screen">
+  <div class="topline">✦ quiz completed ✦</div>
+  <h1>Well, well, well...</h1>
+  <div class="card center">
+    <p id="resultName"></p>
+    <div class="score" id="scoreText">0/20</div>
+    <h2 id="resultTitle"></h2>
+    <p class="subtitle" id="resultMessage"></p>
+    <button class="primary" onclick="location.reload()">Take me back home ♡</button>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="screen">
+  <div class="topline">✦ private corner ✦</div>
+  <h1>Admin access</h1>
+  <div class="card">
+    <p class="subtitle">Enter the admin passcode.</p>
+    <input id="adminCode" type="password" placeholder="Passcode">
+    <button class="primary" onclick="loginAdmin()">Unlock leaderboard</button>
+    <p class="small"><a href="#" onclick="showScreen('welcome');return false">Back home</a></p>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="screen">
+  <div class="topline">✦ the leaderboard ✦</div>
+  <h1>Hall of fame</h1>
+  <div class="card">
+    <table>
+      <thead><tr><th>#</th><th>Name</th><th>Score</th></tr></thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+    <br>
+    <button class="secondary" onclick="showScreen('welcome')">Back home</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+const ADMIN_CODE = "matcha2026"; // CHANGE THIS
+
+const questions = [
+  {
+    q:"What is my most-used word?",
+    o:["Ndokeh","Boiii","Alright","Nooo"], a:1
+  },
+  {
+    q:"What is my worst habit?",
+    o:["Sleeping","Procrastinating","Drinking soda","Being lazy"], a:1
+  },
+  {
+    q:"What do I always complain about?",
+    o:["The heat","The economy","The wrong men","Slow Wi-Fi"], a:2
+  },
+  {
+    q:"What do I spend most of my money on?",
+    o:["Internet","Toys","Online orders","Going out"], a:3
+  },
+  {
+    q:"What instantly makes me happy?",
+    o:["Money","Making others happy","Sleeping for 10 hours","Painting"], a:1
+  },
+  {
+    q:"What is my biggest fear?",
+    o:["Death","Running out of time","ALLAH","Dogs"], a:2
+  },
+  {
+    q:"When is my birthday?",
+    o:["September 20th","September 12th","October 20th","August 20th"], a:0
+  },
+  {
+    q:"What is my diet?",
+    o:["Vegan","Vegetarian","Omnivore","Pescatarian"], a:3
+  },
+  {
+    q:"How old am I?",
+    o:["15","17","16","18"], a:2
+  },
+  {
+    q:"What is my favourite activity when bored?",
+    o:["Cycling","Painting","Doomscrolling","Sleeping"], a:1
+  },
+  {
+    q:"Which sport have I done the most this year?",
+    o:["Padel","Swimming","Football","Cycling"], a:2
+  },
+  {
+    q:"What do my spam-account followers look forward to most every month?",
+    o:["Dad jokes","Posting flashback dumps","Monthly tier rankings","Monthly photo challenges"], a:2
+  },
+  {
+    q:"When was my spam account created?",
+    o:["April 4th","April 14th","March 4th","May 4th"], a:0
+  },
+  {
+    q:"What is something I consistently maintained for a few months while managing my spam account?",
+    o:["Blending different languages","Memes","Dad jokes","I'm gay"], a:2
+  },
+  {
+    q:"What is my biggest pet peeve?",
+    o:["Loud noises","Being told to do something I'm already doing/about to do","People cancelling last minute","People chewing loudly with their mouths open"], a:1
+  },
+  {
+    q:"What is one thing I could never go a day without?",
+    o:["My phone","My streaks","Drinking water","Laughing"], a:2
+  },
+  {
+    q:"When did I start attending my Chinese classes?",
+    o:["May 4th 2025","March 2025","December 2025","March 2026"], a:3
+  },
+  {
+    q:"When do I usually go for my Chinese classes?",
+    o:["Tuesdays","Thursdays","Tuesdays and Thursdays","Wednesdays"], a:1
+  },
+  {
+    q:"What was my first job role?",
+    o:["IT Programmer","Strategist","Admin & Marketing Officer","Advisor"], a:2
+  },
+  {
+    q:"What's my shoe size?",
+    o:["36","37","39–40","38–39"], a:3
+  }
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let player = "";
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function startQuiz() {
+  player = document.getElementById("playerName").value.trim();
+  if (!player) {
+    alert("Please enter your name first!");
+    return;
+  }
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  showScreen("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = questions[current];
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + String(current+1).padStart(2,"0");
+  document.getElementById("questionText").textContent = item.q;
+  document.getElementById("progressText").textContent =
+    `Question ${current+1} of ${questions.length}`;
+  const pct = Math.round((current+1)/questions.length*100);
+  document.getElementById("progressPercent").textContent = pct+"%";
+  document.getElementById("progressFill").style.width = pct+"%";
+
+  document.getElementById("options").innerHTML = "";
+  item.o.forEach((option,index)=>{
+    const el = document.createElement("div");
+    el.className = "option" + (answers[current]===index?" selected":"");
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = String.fromCharCode(65+index);
+    const label = document.createElement("span");
+    label.textContent = option;
+    el.append(letter,label);
+    el.onclick = ()=>{
+      answers[current] = index;
+      renderQuestion();
+    };
+    document.getElementById("options").appendChild(el);
+  });
+
+  document.getElementById("backBtn").style.visibility =
+    current===0 ? "hidden":"visible";
+  document.getElementById("nextBtn").textContent =
+    current===questions.length-1 ? "Finish ✦":"Next →";
+}
+
+function previousQuestion() {
+  if(current>0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if(answers[current]===null) {
+    alert("Choose an answer before continuing!");
+    return;
+  }
+  if(current<questions.length-1) {
+    current++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  const score = answers.reduce((total,answer,index)=>
+    total+(answer===questions[index].a?1:0),0);
+
+  document.getElementById("resultName").textContent =
+    "Your results, "+player+" ♡";
+  document.getElementById("scoreText").textContent = score+"/20";
+
+  let title, message;
+  if(score>=18) {
+    title="You KNOW me!! 🍵";
+    message="Okay, are we secretly the same person?";
+  } else if(score>=14) {
+    title="Pretty impressive!";
+    message="You definitely pay attention.";
+  } else if(score>=9) {
+    title="Not bad...";
+    message="There is still a lot you need to learn.";
+  } else {
+    title="Oh, we have work to do 😭";
+    message="Do you even follow my spam account?";
+  }
+
+  document.getElementById("resultTitle").textContent=title;
+  document.getElementById("resultMessage").textContent=message;
+
+  // Local demo leaderboard: only saves on this device/browser.
+  const entries=JSON.parse(localStorage.getItem("quizScores")||"[]");
+  entries.push({name:player,score});
+  entries.sort((a,b)=>b.score-a.score);
+  localStorage.setItem("quizScores",JSON.stringify(entries));
+
+  showScreen("results");
+}
+
+function showAdmin() {
+  showScreen("admin");
+}
+
+function loginAdmin() {
+  if(document.getElementById("adminCode").value!==ADMIN_CODE) {
+    alert("Incorrect passcode!");
+    return;
+  }
+  const entries=JSON.parse(localStorage.getItem("quizScores")||"[]");
+  const body=document.getElementById("leaderboardBody");
+  body.innerHTML="";
+  entries.forEach((entry,index)=>{
+    const tr=document.createElement("tr");
+    [index+1,entry.name,entry.score+"/20"].forEach(value=>{
+      const td=document.createElement("td");
+      td.textContent=value;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  showScreen("leaderboard");
+}
+</script>
+</body>
+</html>
