@@ -293,7 +293,7 @@ a { color: var(--green); }
 <!-- RESULTS -->
 <section id="results" class="screen">
   <div class="topline">✦ quiz completed ✦</div>
-  <h1>Well, well, well, friendship needs reconsiderations...</h1>
+  <h1>Well, well, well...</h1>
   <div class="card center">
     <p id="resultName"></p>
     <div class="score" id="scoreText">0/20</div>
@@ -369,7 +369,7 @@ const questions = [
   },
   {
     q:"How old am I?",
-    o:["16","17","20","18"], a:2
+    o:["16","21","20","18"], a:2
   },
   {
     q:"What is my favourite activity when bored?",
@@ -502,7 +502,7 @@ function finishQuiz() {
 
   document.getElementById("resultName").textContent =
     "Your results, "+player+" ♡";
-  document.getElementById("scoreText").textContent = score+"/20";
+  document.getElementById("scoreText").textContent = score+"/21";
 
   let title, message;
   if(score>=18) {
@@ -545,7 +545,7 @@ function loginAdmin() {
   body.innerHTML="";
   entries.forEach((entry,index)=>{
     const tr=document.createElement("tr");
-    [index+1,entry.name,entry.score+"/20"].forEach(value=>{
+    [index+1,entry.name,entry.score+"/21"].forEach(value=>{
       const td=document.createElement("td");
       td.textContent=value;
       tr.appendChild(td);
